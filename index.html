@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omkar Music - Modern Audio Player</title>
+    <meta name="description" content="A modern, responsive, and interactive static music player built with HTML5, Tailwind CSS, and Vanilla JavaScript.">
+    <meta name="keywords" content="music player, static website, HTML5, CSS, JavaScript, responsive, modern design, Omkar Music, audio player">
+    <meta name="author" content="Your Name">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366F1', // Indigo-500
+                        secondary: '#A855F7', // Purple-500
+                        accent: '#EC4899', // Pink-500
+                        darkbg: '#121212',
+                        darkcard: '#1A1A1A',
+                        darktext: '#E0E0E0',
+                        lighttext: '#B0B0B0',
+                    },
+                    keyframes: {
+                        rotate: {
+                            '0%': { transform: 'rotate(0deg)' },
+                            '100%': { transform: 'rotate(360deg)' },
+                        },
+                        pulse: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.05)' },
+                        }
+                    },
+                    animation: {
+                        'spin-slow': 'rotate 30s linear infinite',
+                        'pulse-sm': 'pulse 1s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for better typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="font-poppins bg-gradient-to-br from-darkbg via-darkbg to-gray-900 text-darktext min-h-screen flex items-center justify-center p-4">
+
+    <div class="container bg-darkcard rounded-3xl shadow-2xl p-6 md:p-10 max-w-lg w-full transform transition-all duration-300 hover:shadow-primary/30 relative overflow-hidden group">
+        <!-- Background blob/gradient effect -->
+        <div class="absolute inset-0 -top-1/4 -right-1/4 w-3/4 h-3/4 bg-primary rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob group-hover:scale-110 transition-transform duration-500"></div>
+        <div class="absolute inset-0 -bottom-1/4 -left-1/4 w-3/4 h-3/4 bg-accent rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000 group-hover:scale-110 transition-transform duration-500"></div>
+
+        <header class="text-center mb-8 relative z-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent mb-2 tracking-tight">Omkar Music</h1>
+            <p class="text-lighttext text-lg">Your serene music experience</p>
+        </header>
+
+        <main class="relative z-10">
+            <div class="player-container flex flex-col items-center gap-6">
+                <!-- Album Art -->
+                <div class="relative w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden shadow-xl ring-4 ring-primary ring-opacity-50">
+                    <img id="cover-art" src="images/cover.jpg" alt="Album Cover" class="w-full h-full object-cover rounded-full transition-transform duration-300">
+                    <div class="absolute inset-0 bg-darkcard bg-opacity-30 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <span class="text-white text-3xl font-bold">▶️</span>
+                    </div>
+                </div>
+
+                <!-- Song Info -->
+                <div class="text-center mt-4">
+                    <h2 id="song-title" class="text-2xl md:text-3xl font-semibold text-darktext mb-1 line-clamp-1">Song Title</h2>
+                    <p id="artist-name" class="text-primary text-lg md:text-xl font-medium line-clamp-1">Artist Name</p>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full mt-4">
+                    <input type="range" id="progress-bar" value="0" min="0" max="100" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer range-lg">
+                    <div class="flex justify-between text-sm text-lighttext mt-2">
+                        <span id="current-time">0:00</span>
+                        <span id="duration">0:00</span>
+                    </div>
+                </div>
+
+                <!-- Player Controls -->
+                <div class="flex items-center justify-center gap-6 mt-6">
+                    <button id="prev-btn" aria-label="Previous Song" class="player-btn text-lighttext hover:text-primary transition-colors duration-200 p-3 rounded-full hover:bg-gray-800">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                    </button>
+                    <button id="play-pause-btn" aria-label="Play/Pause" class="player-btn bg-primary text-white p-4 rounded-full shadow-lg hover:shadow-primary/40 transition-all duration-300 transform hover:scale-105 active:scale-95">
+                        <svg id="play-icon" class="w-9 h-9" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        <svg id="pause-icon" class="w-9 h-9 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6zm8-14v14h4V5z"/></svg>
+                    </button>
+                    <button id="next-btn" aria-label="Next Song" class="player-btn text-lighttext hover:text-primary transition-colors duration-200 p-3 rounded-full hover:bg-gray-800">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M18 6h-2v12h2zm-9.5 6L5 6v12z"/></svg>
+                    </button>
+                </div>
+
+                <!-- Volume Control -->
+                <div class="flex items-center gap-3 mt-6 w-full max-w-xs">
+                    <button id="mute-btn" aria-label="Toggle Mute" class="text-lighttext hover:text-primary transition-colors duration-200 p-1">
+                        <svg id="volume-high-icon" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                        <svg id="volume-mute-icon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M7 9v6h4l5 5V4L11 9H7zm12 0v6h-2V9h2z"/></svg>
+                    </button>
+                    <input type="range" id="volume-bar" value="100" min="0" max="100" class="flex-grow h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer range-sm">
+                </div>
+            </div>
+        </main>
+        
+        <footer class="text-center mt-10 text-lighttext text-sm relative z-10">
+            <p>&copy; <span id="current-year"></span> Omkar Music. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Main JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>

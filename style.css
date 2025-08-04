@@ -1,0 +1,138 @@
+/*
+ * Custom CSS for Omkar Music Player
+ * This file adds specific styles and overrides Tailwind defaults for a unique look.
+ */
+
+/* Custom scrollbar for better aesthetics, compatible with modern browsers */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1A1A1A; /* darkcard */
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #6366F1; /* primary */
+    border-radius: 10px;
+    border: 2px solid #1A1A1A; /* darkcard */
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #4F46E5; /* primary-darker */
+}
+
+/* Custom styles for range input (progress bar and volume) */
+/* Shared styles for both range inputs */
+input[type="range"] {
+    -webkit-appearance: none; /* Override default appearance */
+    appearance: none;
+    background: transparent; /* Make background transparent */
+    cursor: pointer;
+}
+
+/* Track styles for Webkit (Chrome, Safari, Edge) */
+input[type="range"]::-webkit-slider-runnable-track {
+    background: #374151; /* gray-700 */
+    border-radius: 0.5rem; /* rounded-lg */
+    height: 0.5rem; /* h-2 */
+}
+
+/* Thumb styles for Webkit */
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; /* Override default appearance */
+    appearance: none;
+    height: 1.25rem; /* Adjust size */
+    width: 1.25rem; /* Adjust size */
+    background-color: #EC4899; /* accent */
+    border-radius: 9999px; /* rounded-full */
+    border: 3px solid #1A1A1A; /* darkcard */
+    margin-top: -0.375rem; /* Half of (thumb_height - track_height) to center */
+    box-shadow: 0 0 0 2px rgba(236, 72, 153, 0.4); /* accent shadow */
+    transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    background-color: #DB2777; /* accent-darker */
+    box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.6);
+}
+
+/* Track styles for Firefox */
+input[type="range"]::-moz-range-track {
+    background: #374151; /* gray-700 */
+    border-radius: 0.5rem; /* rounded-lg */
+    height: 0.5rem; /* h-2 */
+}
+
+/* Thumb styles for Firefox */
+input[type="range"]::-moz-range-thumb {
+    height: 1.25rem; /* Adjust size */
+    width: 1.25rem; /* Adjust size */
+    background-color: #EC4899; /* accent */
+    border-radius: 9999px; /* rounded-full */
+    border: 3px solid #1A1A1A; /* darkcard */
+    box-shadow: 0 0 0 2px rgba(236, 72, 153, 0.4); /* accent shadow */
+    transition: background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+    background-color: #DB2777; /* accent-darker */
+    box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.6);
+}
+
+/* Fill the track before the thumb (Webkit - requires specific tricks, often via JS or background gradient) */
+/* For simplicity, we'll let the thumb move over a single color track. A true "fill" effect often needs JS. */
+
+/* Player button styles */
+.player-btn {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-opacity-70;
+}
+
+/* Animation for blob background */
+@keyframes blob {
+    0% {
+        transform: translate(0px, 0px) scale(1);
+    }
+    33% {
+        transform: translate(30px, -50px) scale(1.1);
+    }
+    66% {
+        transform: translate(-20px, 20px) scale(0.9);
+    }
+    100% {
+        transform: translate(0px, 0px) scale(1);
+    }
+}
+
+.animate-blob {
+    animation: blob 7s infinite cubic-bezier(0.62, 0.28, 0.23, 0.99);
+}
+
+.animation-delay-2000 {
+    animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+    animation-delay: 4s;
+}
+
+/* Ensure consistent font application */
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+h1, h2 {
+    font-family: 'Roboto', sans-serif; /* A slightly different font for headings for contrast */
+}
+
+/* Album art rotation when playing */
+.playing #cover-art {
+    animation: spin-slow 20s linear infinite;
+}
+
+/* Pause animation on hover */
+.player-container:hover #cover-art {
+    animation-play-state: paused;
+}
